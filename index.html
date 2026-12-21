@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="./assets/images/favicon-32x32.png"
+		/>
+
+		<title>Frontend Mentor | Gamer sign-up form</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Orbitron:wght@400..900&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/main.css" />
+		<link rel="stylesheet" href="css/reset.css" />
+		<script src="js/script.js" defer></script>
+	</head>
+	<body>
+		<main>
+			<!-- Brand column starts -->
+			<div class="container">
+				<div class="header-row">
+					<!-- NEONCORE logo -->
+					<a href="index.html">
+						<img src="assets/images/logo.svg" alt="logo" />
+					</a>
+					<!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
+					<!-- Dynamic: ready count, then "Provisioned" after success -->
+					<small class="steps-progress">[0]/5 ready</small>
+				</div>
+				<div>
+					<h1>
+						<span>//</span>
+						Join the nexus
+					</h1>
+					<p>Initialize your NEONCORE identity</p>
+				</div>
+
+				<div class="id-row">
+					<p>Operator ID</p>
+					<p>Unassigned</p>
+				</div>
+
+				<div class="operator-bars">
+					<!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
+					Unassigned Callsign Email Password Confirm Terms
+
+					<!-- Dynamic: row statuses -->
+					Pending Required OK Locked
+
+					<!-- Dynamic: fault codes shown on a row when its field has an error -->
+					Missing Too short Too long Bad character Malformed Mismatch
+				</div>
+
+				<!-- Brand column ends -->
+
+				<!-- Sign-up form starts -->
+				<div>
+					<form action="">
+						<div class="fields-title">
+							<div>New operator</div>
+							<div>All fields required</div>
+						</div>
+
+						<div class="field-row">
+							<label for="callsign">
+								<span>></span>
+								Callsign e.g.
+							</label>
+							<input type="text" placeholder="e.g. Vortex_07" />
+							<small>3–20 characters: letters, numbers, _ or -</small>
+						</div>
+
+						<div class="field-row">
+							<label for="Email">
+								<span>></span>
+								Email
+							</label>
+							<input type="text" placeholder="you@example.com" />
+							<img src="assets/images/icon-eye.svg" alt="" />
+						</div>
+
+						<div class="field-row">
+							<label for="password confirmation">
+								<span>></span>
+								Confirm password
+							</label>
+							<input type="text" />
+							<img src="assets/images/icon-eye.svg" alt="" />
+						</div>
+
+						<div class="field-row">
+							<input type="checkbox" />
+							<p class="terms-conditions">
+								I accept the
+								<span>Terms</span>
+								and
+								<span>Privacy Policy</span>
+								.
+							</p>
+						</div>
+					</form>
+				</div>
+				<!-- Mobile -->
+
+				<!-- Loading -->
+				Transmitting_ Already an operator? Log in
+
+				<!-- Sign-up form ends -->
+				<!-- Success view starts -->
+
+				<div class="success-view">
+					<img
+						src="assets/images/icon-hex-check.svg"
+						alt="hexigon check"
+						width="48"
+						height="48"
+					/>
+					<h2 class="success-view__title">
+						<span class="success-view__slashes">//</span>
+						Handshake complete
+					</h2>
+					<p class="success-view__text">
+						Operator
+						<span class="success-view__callsign">[callsign]</span>
+						provisioned. Your account is ready.
+					</p>
+					<button type="button" class="success-view__button">
+						Continue to log in
+					</button>
+				</div>
+
+				<!-- Success view ends -->
+			</div>
+		</main>
+
+		<footer class="attribution">
+			Challenge by
+			<a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>
+			. Coded by
+			<a href="#">Eric Aguayo</a>
+			.
+		</footer>
+	</body>
+</html>
