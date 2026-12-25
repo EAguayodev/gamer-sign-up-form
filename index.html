@@ -25,118 +25,310 @@
 		<main>
 			<!-- Brand column starts -->
 			<div class="container">
-				<div class="header-row">
-					<!-- NEONCORE logo -->
-					<a href="index.html">
-						<img src="assets/images/logo.svg" alt="logo" />
-					</a>
-					<!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
-					<!-- Dynamic: ready count, then "Provisioned" after success -->
-					<small class="steps-progress">[0]/5 ready</small>
-				</div>
-				<div>
-					<h1>
-						<span>//</span>
-						Join the nexus
-					</h1>
-					<p>Initialize your NEONCORE identity</p>
-				</div>
-
-				<div class="id-row">
-					<p>Operator ID</p>
-					<p>Unassigned</p>
-				</div>
-
-				<div class="operator-bars">
-					<!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
-					Unassigned Callsign Email Password Confirm Terms
-
-					<!-- Dynamic: row statuses -->
-					Pending Required OK Locked
-
-					<!-- Dynamic: fault codes shown on a row when its field has an error -->
-					Missing Too short Too long Bad character Malformed Mismatch
-				</div>
-
-				<!-- Brand column ends -->
-
-				<!-- Sign-up form starts -->
-				<div>
-					<form action="">
-						<div class="fields-title">
-							<div>New operator</div>
-							<div>All fields required</div>
+				<div class="row">
+					<div>
+						<div class="header-row">
+							<!-- NEONCORE logo -->
+							<a href="index.html">
+								<img src="assets/images/logo.svg" alt="logo" />
+							</a>
+							<!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
+							<!-- Dynamic: ready count, then "Provisioned" after success -->
+							<small class="steps-progress">[0]/5 ready</small>
+						</div>
+						<div class="nexus-box">
+							<h1>
+								<span>//</span>
+								Join the nexus
+							</h1>
+							<p class="intro-text">Initialize your NEONCORE identity</p>
 						</div>
 
-						<div class="field-row">
-							<label for="callsign">
-								<span>></span>
-								Callsign e.g.
-							</label>
-							<input type="text" placeholder="e.g. Vortex_07" />
-							<small>3–20 characters: letters, numbers, _ or -</small>
+						<div class="id-row">
+							<p class="t-id-row">Operator ID</p>
+							<p class="t-id-row">Unassigned</p>
 						</div>
 
-						<div class="field-row">
-							<label for="Email">
-								<span>></span>
-								Email
-							</label>
-							<input type="text" placeholder="you@example.com" />
-							<img src="assets/images/icon-eye.svg" alt="" />
+						<div
+							class="status-panel"
+							aria-labelledby="status-heading"
+							aria-live="polite"
+						>
+							<div class="status-panel__header">
+								<span id="status-heading" class="status-panel__eyebrow">
+									Operator ID
+								</span>
+								<span class="status-panel__count">0/5 Ready</span>
+							</div>
+
+							<p class="status-panel__state">Unassigned</p>
+
+							<ul class="status-list">
+								<li class="status-list__item" data-field="callsign">
+									<span class="status-list__label">Callsign</span>
+									<span class="status-list__line" aria-hidden="true"></span>
+									<span class="status-list__value">Pending</span>
+								</li>
+								<li class="status-list__item" data-field="email">
+									<span class="status-list__label">Email</span>
+									<span class="status-list__line" aria-hidden="true"></span>
+									<span class="status-list__value">Pending</span>
+								</li>
+								<li class="status-list__item" data-field="password">
+									<span class="status-list__label">Password</span>
+									<span class="status-list__line" aria-hidden="true"></span>
+									<span class="status-list__value">Pending</span>
+								</li>
+								<li class="status-list__item" data-field="confirm">
+									<span class="status-list__label">Confirm</span>
+									<span class="status-list__line" aria-hidden="true"></span>
+									<span class="status-list__value">Pending</span>
+								</li>
+								<li
+									class="status-list__item status-list__item--required"
+									data-field="terms"
+								>
+									<span class="status-list__label">Terms</span>
+									<span class="status-list__line" aria-hidden="true"></span>
+									<span class="status-list__value">Required</span>
+								</li>
+							</ul>
 						</div>
 
-						<div class="field-row">
-							<label for="password confirmation">
-								<span>></span>
-								Confirm password
-							</label>
-							<input type="text" />
-							<img src="assets/images/icon-eye.svg" alt="" />
-						</div>
+						<!-- Brand column ends -->
+					</div>
 
-						<div class="field-row">
-							<input type="checkbox" />
-							<p class="terms-conditions">
-								I accept the
-								<span>Terms</span>
-								and
-								<span>Privacy Policy</span>
-								.
+					<!-- Sign-up form starts -->
+					<div class="sign-up-section">
+						<form action="">
+							<div class="fields-title">
+								<div class="require-1">New operator</div>
+								<div class="field-requirements require-2">
+									All fields required
+								</div>
+							</div>
+
+							<div class="field-row">
+								<label for="callsign">
+									<span>></span>
+									Callsign e.g.
+								</label>
+								<div class="input-wrap">
+									<input
+										class="gamer-sign"
+										id="gamer-name"
+										type="text"
+										placeholder="e.g. Vortex_07"
+									/>
+									<img
+										class="tick-icon"
+										src="assets/images/icon-tick-20.svg"
+										alt="Check icon signaling success input completion"
+										aria-hidden="true"
+									/>
+									<small class="text-error">
+										<img
+											class="icon-alert"
+											src="assets/images/icon-alert.svg"
+											alt="icon alert notifying attention to fill requirements"
+										/>
+										3–20 characters: letters, numbers, _ or -
+									</small>
+								</div>
+							</div>
+
+							<div class="field-row">
+								<label for="Email">
+									<span>></span>
+									Email
+								</label>
+								<div class="input-wrap">
+									<input
+										class="email-insertion"
+										id="email-submit"
+										type="email"
+										placeholder="you@example.com"
+									/>
+									<small class="text-error">
+										<img
+											class="icon-alert"
+											src="assets/images/icon-alert.svg"
+											alt=""
+										/>
+									</small>
+									<img
+										class="tick-icon"
+										src="assets/images/icon-tick-20.svg"
+										alt=""
+										aria-hidden="true"
+									/>
+								</div>
+							</div>
+
+							<div class="field-row">
+								<label for="Password">
+									<span>></span>
+									Password
+								</label>
+								<div class="input-wrap input-wrap--has-toggle">
+									<input
+										class="password-insertion"
+										id="password"
+										type="password"
+										name="password"
+									/>
+									<img
+										class="tick-icon"
+										src="assets/images/icon-tick-20.svg"
+										alt=""
+										aria-hidden="true"
+									/>
+									<button
+										type="button"
+										class="eye-toggle"
+										aria-label="Password"
+									>
+										<img
+											class="eye-icon"
+											src="assets/images/icon-eye.svg"
+											alt="Eye icon beside the email field for toggling entered text visibility"
+											width="20"
+											height="20"
+										/>
+										<img
+											class="eye-icon-off"
+											src="assets/images/icon-eye-off.svg"
+											alt="Eye icon off beside the email field for toggling entered text visibility"
+											width="20"
+											height="20"
+										/>
+									</button>
+								</div>
+								<div class="bars">
+									<div class="bar"></div>
+									<div class="bar"></div>
+									<div class="bar"></div>
+									<div class="bar"></div>
+								</div>
+								<div class="pw-length">
+									<small>
+										<img
+											class="icon-alert"
+											src="assets/images/icon-alert.svg"
+											alt="alert icon for user to fix requirements"
+										/>
+										At least 8 characters
+									</small>
+									<small class="pw-strength-text"></small>
+								</div>
+							</div>
+
+							<div class="field-row">
+								<label for="password-confirmation">
+									<span>></span>
+									Confirm password
+								</label>
+
+								<div class="input-wrap input-wrap--has-toggle">
+									<input
+										type="password"
+										id="password-confirmation"
+										name="password-confirmation"
+									/>
+									<img
+										class="tick-icon"
+										src="assets/images/icon-tick-20.svg"
+										alt=""
+										aria-hidden="true"
+									/>
+									<button
+										type="button"
+										class="eye-toggle"
+										aria-label="Show password"
+									>
+										<img
+											class="eye-icon"
+											src="assets/images/icon-eye.svg"
+											alt="Eye icon beside the email field for toggling entered text visibility"
+											width="20"
+											height="20"
+										/>
+										<img
+											class="eye-icon-off"
+											src="assets/images/icon-eye-off.svg"
+											alt="Eye icon off beside the email field for toggling entered text visibility"
+											width="20"
+											height="20"
+										/>
+									</button>
+								</div>
+							</div>
+
+							<div class="field-row">
+								<div class="checkbox-row">
+									<input class="checkbox" id="checkbox" type="checkbox" />
+									<p class="terms-conditions">
+										I accept the
+										<a href="#">Terms</a>
+										and
+										<a href="#">Privacy Policy</a>
+										.
+									</p>
+								</div>
+								<div class="policy-row">
+									<small class="text-error">
+										<img
+											class="icon-alert"
+											src="assets/images/icon-alert.svg"
+											alt="icon alert notifying attention to fill requirements"
+										/>
+										Accept the terms to continue
+									</small>
+								</div>
+							</div>
+							<div>
+								<button type="submit" class="btn btn-initialize">
+									Initialize account
+								</button>
+							</div>
+							<div>
+								<p class="log-in">
+									Already an operator?
+									<a href="#">Log in</a>
+								</p>
+							</div>
+						</form>
+						<div class="success-view completed-sign-up">
+							<img
+								src="assets/images/icon-hex-check.svg"
+								alt="hexigon check"
+								width="48"
+								height="48"
+							/>
+							<h2 class="success-view__title">
+								<span class="success-view__slashes">//</span>
+								Handshake complete
+							</h2>
+							<p class="success-view__text">
+								Operator
+								<span class="success-view__callsign">[callsign]</span>
+								provisioned. Your account is ready.
 							</p>
+							<button type="button" class="btn success-view__button">
+								Continue to log in
+							</button>
 						</div>
-					</form>
+
+						<!-- Success view ends -->
+					</div>
+					<!-- Mobile -->
+
+					<!-- Loading -->
+					<!-- Transmitting_ Already an operator? Log in -->
+
+					<!-- Sign-up form ends -->
+					<!-- Success view starts -->
 				</div>
-				<!-- Mobile -->
-
-				<!-- Loading -->
-				Transmitting_ Already an operator? Log in
-
-				<!-- Sign-up form ends -->
-				<!-- Success view starts -->
-
-				<div class="success-view">
-					<img
-						src="assets/images/icon-hex-check.svg"
-						alt="hexigon check"
-						width="48"
-						height="48"
-					/>
-					<h2 class="success-view__title">
-						<span class="success-view__slashes">//</span>
-						Handshake complete
-					</h2>
-					<p class="success-view__text">
-						Operator
-						<span class="success-view__callsign">[callsign]</span>
-						provisioned. Your account is ready.
-					</p>
-					<button type="button" class="success-view__button">
-						Continue to log in
-					</button>
-				</div>
-
-				<!-- Success view ends -->
 			</div>
 		</main>
 
