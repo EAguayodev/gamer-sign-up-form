@@ -23,17 +23,13 @@
 	</head>
 	<body>
 		<main>
-			<!-- Brand column starts -->
 			<div class="container">
 				<div class="row">
 					<div>
 						<div class="header-row">
-							<!-- NEONCORE logo -->
 							<a href="index.html">
 								<img src="assets/images/logo.svg" alt="logo" />
 							</a>
-							<!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
-							<!-- Dynamic: ready count, then "Provisioned" after success -->
 							<small class="steps-progress">[0]/5 ready</small>
 						</div>
 						<div class="nexus-box">
@@ -49,11 +45,7 @@
 							<p class="t-id-row">Unassigned</p>
 						</div>
 
-						<div
-							class="status-panel"
-							aria-labelledby="status-heading"
-							aria-live="polite"
-						>
+						<div class="status-panel" aria-live="polite">
 							<div class="status-panel__header">
 								<span id="status-heading" class="status-panel__eyebrow">
 									Operator ID
@@ -94,13 +86,10 @@
 								</li>
 							</ul>
 						</div>
-
-						<!-- Brand column ends -->
 					</div>
 
-					<!-- Sign-up form starts -->
 					<div class="sign-up-section">
-						<form action="">
+						<form method="post" class="signup" novalidate>
 							<div class="fields-title">
 								<div class="require-1">New operator</div>
 								<div class="field-requirements require-2">
@@ -109,7 +98,7 @@
 							</div>
 
 							<div class="field-row">
-								<label for="callsign">
+								<label for="gamer-name">
 									<span>></span>
 									Callsign e.g.
 								</label>
@@ -126,19 +115,22 @@
 										alt="Check icon signaling success input completion"
 										aria-hidden="true"
 									/>
-									<small class="text-error">
+									<small class="hint">
+										3–20 characters: letters, numbers, _ or -
+									</small>
+									<small class="text-error" role="alert">
 										<img
 											class="icon-alert"
 											src="assets/images/icon-alert.svg"
-											alt="icon alert notifying attention to fill requirements"
+											alt=""
 										/>
-										3–20 characters: letters, numbers, _ or -
+										<span class="error-message"></span>
 									</small>
 								</div>
 							</div>
 
 							<div class="field-row">
-								<label for="Email">
+								<label for="email-submit">
 									<span>></span>
 									Email
 								</label>
@@ -146,16 +138,11 @@
 									<input
 										class="email-insertion"
 										id="email-submit"
+										name="email"
 										type="email"
 										placeholder="you@example.com"
+										aria-describedby="email-error"
 									/>
-									<small class="text-error">
-										<img
-											class="icon-alert"
-											src="assets/images/icon-alert.svg"
-											alt=""
-										/>
-									</small>
 									<img
 										class="tick-icon"
 										src="assets/images/icon-tick-20.svg"
@@ -163,10 +150,19 @@
 										aria-hidden="true"
 									/>
 								</div>
+								<small class="text-error" id="email-error" role="alert">
+									<img
+										class="icon-alert"
+										src="assets/images/icon-alert.svg"
+										alt=""
+										aria-hidden="true"
+									/>
+									<span class="error-message"></span>
+								</small>
 							</div>
 
 							<div class="field-row">
-								<label for="Password">
+								<label for="password">
 									<span>></span>
 									Password
 								</label>
@@ -205,21 +201,22 @@
 									</button>
 								</div>
 								<div class="bars">
-									<div class="bar"></div>
-									<div class="bar"></div>
-									<div class="bar"></div>
-									<div class="bar"></div>
+									<div class="bar bar-1"></div>
+									<div class="bar bar-2"></div>
+									<div class="bar bar-3"></div>
+									<div class="bar bar-4"></div>
 								</div>
 								<div class="pw-length">
-									<small>
+									<small class="pw-hint" id="password-hint">
 										<img
 											class="icon-alert"
 											src="assets/images/icon-alert.svg"
-											alt="alert icon for user to fix requirements"
+											alt=""
+											aria-hidden="true"
 										/>
 										At least 8 characters
 									</small>
-									<small class="pw-strength-text"></small>
+									<small class="pw-strength-text" aria-live="polite"></small>
 								</div>
 							</div>
 
@@ -231,14 +228,17 @@
 
 								<div class="input-wrap input-wrap--has-toggle">
 									<input
+										class="password-confirmation"
 										type="password"
 										id="password-confirmation"
 										name="password-confirmation"
+										aria-describedby="password-confirmation"
+										aria-invalid="true"
 									/>
 									<img
 										class="tick-icon"
 										src="assets/images/icon-tick-20.svg"
-										alt=""
+										alt="icon tick signaling success of filling out input required"
 										aria-hidden="true"
 									/>
 									<button
@@ -262,6 +262,19 @@
 										/>
 									</button>
 								</div>
+								<small
+									class="text-error"
+									id="password-confirmation-error"
+									role="alert"
+								>
+									<img
+										class="icon-alert"
+										src="assets/images/icon-alert.svg"
+										alt=""
+										aria-hidden="true"
+									/>
+									<span class="error-message"></span>
+								</small>
 							</div>
 
 							<div class="field-row">
@@ -281,6 +294,7 @@
 											class="icon-alert"
 											src="assets/images/icon-alert.svg"
 											alt="icon alert notifying attention to fill requirements"
+											aria-hidden="true"
 										/>
 										Accept the terms to continue
 									</small>
@@ -318,16 +332,7 @@
 								Continue to log in
 							</button>
 						</div>
-
-						<!-- Success view ends -->
 					</div>
-					<!-- Mobile -->
-
-					<!-- Loading -->
-					<!-- Transmitting_ Already an operator? Log in -->
-
-					<!-- Sign-up form ends -->
-					<!-- Success view starts -->
 				</div>
 			</div>
 		</main>

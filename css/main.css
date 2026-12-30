@@ -72,6 +72,11 @@ label,
 	color: var(--neutral-300);
 	font-size: 0.75rem;
 	text-transform: uppercase;
+	letter-spacing: 2px;
+}
+
+label {
+	margin-bottom: 1rem;
 }
 
 label span {
@@ -90,7 +95,7 @@ label,
 input[type="text"],
 input[type="email"],
 .terms-conditions,
-.pw-length,
+.pw-hint,
 .t-id-row,
 .steps-progress {
 	font-family: var(--jet-brains-mono);
@@ -127,7 +132,7 @@ input[type="email"],
 	display: flex;
 	justify-content: space-between;
 	border-bottom: 1px solid var(--neutral-700);
-	margin-bottom: 0.5rem;
+	margin-bottom: 1rem;
 }
 
 .field-requirements {
@@ -156,7 +161,9 @@ input[type="email"],
 }
 
 .email-insertion[type="email"],
-.gamer-sign[type="text"] {
+.gamer-sign[type="text"],
+.password-insertion[type="password"],
+.password-confirmation[type="password"] {
 	color: var(--neutral-500);
 	font-size: 1rem;
 }
@@ -205,6 +212,33 @@ input[type="checkbox"] {
 	transition: background 0.25s;
 }
 
+.bar.weak {
+	background-color: var(--red-400);
+}
+
+.bar.fair {
+	background-color: var(--amber-400);
+}
+
+.bar.good,
+.bar.strong {
+	background-color: var(--lime-500);
+}
+
+/* label under the bars */
+.pw-strength-text.weak {
+	color: var(--red-400);
+}
+
+.pw-strength-text.fair {
+	color: var(--amber-400);
+}
+
+.pw-strength-text.good,
+.pw-strength-text.strong {
+	color: var(--lime-500);
+}
+
 .input-wrap input {
 	background: var(--neutral-950);
 	border: 1px solid var(--neutral-600);
@@ -214,7 +248,20 @@ input[type="checkbox"] {
 	padding: 0 3rem 0 1rem;
 }
 
-.input-wrap input.error {
+.checkbox[type="checkbox"].error {
+	border-color: var(--red-400);
+}
+
+.gamer-sign.error {
+	border: 1px solid var(--red-400);
+}
+
+.password-confirmation.error {
+	border: 1px solid var(--red-400);
+}
+
+.email-insertion.error,
+.password-insertion.error {
 	border: 1px solid var(--red-400);
 }
 
@@ -244,10 +291,6 @@ input[type="checkbox"] {
 	font-size: 0.75rem;
 }
 
-.pw-length small {
-	color: var(--neutral-400);
-}
-
 .eye-toggle {
 	position: absolute;
 	top: 50%;
@@ -259,8 +302,6 @@ input[type="checkbox"] {
 	background: none;
 	cursor: pointer;
 }
-
-/* Lime corners: top left and bottom right */
 
 form {
 	background-color: var(--neutral-900);
@@ -296,23 +337,77 @@ form {
 	border-right-width: 2px;
 }
 
-.pw-length .icon-alert {
-	display: none;
-}
-
 .text-error {
-	color: var(--red-400);
 	display: none;
 }
 
-.text-error.show {
+.text-error.error {
+	color: var(--red-400);
+	position: relative;
 	display: flex;
 	gap: 10px;
 }
 
-.pw-length .pw-strength-text {
-	color: var(--red-400);
+.icon-alert.error {
+	display: block;
+}
+
+.hint {
+	display: block;
+	color: var(--neutral-400);
+	font-size: 0.75rem;
+}
+
+.input-wrap:has(.text-error.error) .hint {
 	display: none;
+}
+
+.pw-length {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.75rem;
+}
+
+.pw-hint {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--neutral-400);
+}
+
+.pw-hint .icon-alert {
+	display: none;
+}
+
+/* Error state: red text and the icon appears */
+.pw-hint.error {
+	color: var(--red-400);
+}
+
+.text-error .icon-alert {
+	display: none;
+}
+
+.text-error.error .icon-alert {
+	display: block;
+}
+
+.pw-hint.error .icon-alert {
+	display: block;
+}
+
+/* Strength label stays hidden until JS adds .show */
+.pw-strength-text {
+	font-family: var(--Orbitron);
+	letter-spacing: 2px;
+	display: none;
+	color: var(--red-400);
+}
+
+.pw-strength-text.error {
+	display: block;
 }
 
 .eye-icon.hide {
@@ -350,30 +445,6 @@ form {
 	text-align: center;
 }
 
-.completed-sign-up {
-	position: absolute;
-	top: 0%;
-	left: 70%;
-	transform: translate(-50%, -50%);
-}
-
-/* .success-view {
-	position: relative;
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 1.5rem;
-	width: 343px;
-	max-width: 100%;
-	height: 368px;
-	padding: 1.25rem;
-	background-color: var(--navy-900);
-	border: 1px solid var(--neutral-700);
-	color: var(--neutral-50);
-	visibility: hidden;
-} */
-
 .success-view {
 	display: none;
 	background-color: var(--neutral-900);
@@ -387,6 +458,10 @@ form {
 
 .success-view img {
 	align-self: flex-start;
+}
+
+.sign-up-section.is-complete form {
+	display: none;
 }
 
 .sign-up-section.is-complete .success-view {
@@ -455,6 +530,9 @@ form {
 .btn:hover {
 	background: var(--neutral-50);
 	color: var(--neutral-950);
+	box-shadow: 7px 7px 0px 0px rgba(128, 166, 33, 0.74);
+	-webkit-box-shadow: 7px 7px 0px 0px rgba(128, 166, 33, 0.74);
+	-moz-box-shadow: 7px 7px 0px 0px rgba(128, 166, 33, 0.74);
 }
 
 .success-view__button {
@@ -506,7 +584,6 @@ form {
 	}
 }
 
-/* Desktop: 480 x 724, button 400 x 48 */
 @media (min-width: 1024px) {
 	body {
 		/* background-image: url(../assets/images/pattern-backdrop.svg); */
@@ -593,6 +670,11 @@ form {
 		align-items: center;
 		gap: 0.75rem;
 		line-height: 1.5;
+	}
+
+	.status-panel__count.has-progress,
+	.steps-progress.has-progress {
+		color: var(--lime-500);
 	}
 
 	.status-list__line {
